@@ -6,8 +6,7 @@ from models import Operation
 DATA_DIR = "data" # Папка и файл для хранения данных
 CSV_FILE = os.path.join(DATA_DIR, "operations.csv")
 
-def ensure_data_dir():
-    """Создаёт папку 'data', если её нет."""
+def ensure_data_dir(): #Создаёт папку 'data', если её нет
     os.makedirs(DATA_DIR, exist_ok=True)
 
 def save_operations(operations: list[Operation]): #Сохраняет список Operation в CSV.
@@ -19,7 +18,7 @@ def save_operations(operations: list[Operation]): #Сохраняет списо
 
     try:
         with open(CSV_FILE, mode='a', newline='', encoding='utf-8') as f:
-            fieldnames = ["amount", "category", "date", "comment", "type"]
+            fieldnames = ["amount", "category", "date", "comment", "type", "op_type"] 
             writer = csv.DictWriter(f, fieldnames=fieldnames)
 
             if not file_exists:
@@ -39,7 +38,7 @@ def load_operations() -> list[Operation]:
     operations = []
 
     if not os.path.exists(CSV_FILE):
-        return operations
+        return operations # возвращаем пустой список если файла нет
 
     try:
         with open(CSV_FILE, mode='r', encoding='utf-8') as f:
